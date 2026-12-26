@@ -1,0 +1,35 @@
+name: sync-skills
+
+# 每周一 03:00（UTC）从上游重新拉取技能并提交；不想自动改 main 就删掉本文件。
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync from upstream
+        run: node scripts/sync.mjs
+
+      - name: Commit when changed
+        run: |
+          if git diff --quiet; then
+            echo "上游无变更"
+            exit 0
+          fi
+          git config user.name "skills-bot"
+          git config user.email "skills-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "同步上游技能：$(date -u +%Y-%m-%d)"
+          git push
