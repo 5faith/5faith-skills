@@ -6,10 +6,10 @@
 
 ```bash
 # 装到全局，所有项目可用
-npx skills add 5faith/5faith-skills -g --all
+npx skills add 5faith/5faith-skills -g
 
 # 装到当前项目
-npx skills add 5faith/5faith-skills --all
+npx skills add 5faith/5faith-skills
 
 # 只挑几个
 npx skills add 5faith/5faith-skills --skill ui-ux-pro-max --skill impeccable -y
