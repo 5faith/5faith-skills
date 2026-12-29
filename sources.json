@@ -1,10 +1,9 @@
 [
   { "repo": "5faith/design-spec-skills", "skills": "*" },
-  { "repo": "GoogleChrome/modern-web-guidance", "skills": "*" },
+  { "repo": "GoogleChrome/modern-web-guidance", "skills": ["modern-web-guidance"] },
   { "repo": "anthropics/skills", "skills": ["skill-creator"] },
   { "repo": "vercel-labs/agent-skills", "skills": ["web-design-guidelines"] },
   { "repo": "vercel-labs/skills", "skills": ["find-skills"] },
   { "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "skills": ["ui-ux-pro-max"] },
-  { "repo": "pbakaus/impeccable", "skills": ["impeccable"] },
-  { "repo": "multica-ai/andrej-karpathy-skills", "skills": ["karpathy-guidelines"] }
+  { "repo": "pbakaus/impeccable", "skills": ["impeccable"] }
 ]
