@@ -18,7 +18,7 @@ npx skills add 5faith/5faith-skills --skill ui-ux-pro-max --skill impeccable -y
 npx skills add 5faith/5faith-skills --list
 ```
 
-## 已收录（13 个）
+## 已收录（14 个）
 
 | 技能 | 来源 | 干什么 |
 | --- | --- | --- |
@@ -35,6 +35,7 @@ npx skills add 5faith/5faith-skills --list
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | UI/UX 设计知识库：样式、配色、字体、图表 |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 界面重设计、审查、打磨与 DESIGN.md 沉淀 |
 | `karpathy-guidelines` | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 编码行为准则：先思考、简洁优先、精准修改、目标驱动 |
+| `dev-guidelines` | 本仓原创 | 开发指导：最小代价修改、复用优先、禁止魔法值，覆盖 JS/TS/Python/Go/Rust/Java |
 
 ## 更新
 
