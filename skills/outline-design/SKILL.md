@@ -1,9 +1,9 @@
 ---
-name: high-level-design
+name: outline-design
 description: Turn confirmed requirements into a screen-by-screen outline listing fields, controls, triggers, states and flows. Use when the user asks for 概要设计, page structure or 控件清单. Do not use for class or API design.
 ---
 
-# High-Level Design
+# Outline Design
 
 目标：把目标拆到**页面/控件粒度**，让「看到文档就知道这一页长什么样、每个按钮点了发生什么」。只谈界面与行为，不谈类图和接口；手上有需求文档就按需求拆，没有就按目标与参考截图拆。
 
@@ -25,6 +25,6 @@ description: Turn confirmed requirements into a screen-by-screen outline listing
 
 ## 产物
 
-用 `assets/high-level-design-template.md` 起稿，写到 `docs/design/<模块>.md`。
+用 `assets/outline-design-template.md` 起稿，写到 `docs/design/<模块>.md`。
 
 完成后在回复里给出：页面清单、控件总数、未覆盖的 FR 编号（应为空）。

@@ -23,18 +23,18 @@ npx skills add 5faith/5faith-skills --list
 | 技能 | 来源 | 干什么 |
 | --- | --- | --- |
 | `requirement-analysis` | [5faith/design-spec-skills](https://github.com/5faith/design-spec-skills) | 需求分析：范围、编号需求、验收、开放问题 |
-| `high-level-design` | 同上 | 概要设计：页面、控件、字段、状态、校验 |
+| `outline-design` | 同上 | 概要设计：页面、控件、字段、状态、校验 |
 | `detailed-design` | 同上 | 详细设计：分层、数据模型、接口、时序 |
 | `ui-design-guide` | 同上 | 页面设计规范 `DESIGN.md`：字号、色板、间距 |
 | `api-alignment` | 同上 | 前后端 API 对齐：OpenAPI 契约 + 字段/错误码表 |
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | 现代 Web 最佳实践检索（HTML/CSS/客户端 JS） |
 | `chrome-extensions` | 同上 | Chrome 扩展（Manifest V3）开发与上架 |
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | 前端视觉方向、排版与设计决策 |
 | `skill-creator` | 同上 | 创建/改造技能，含评测与描述调优 |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Web 界面规范审查（可访问性、UX） |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | 帮 Agent 发现并安装别的技能 |
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | UI/UX 设计知识库：样式、配色、字体、图表 |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 界面重设计、审查、打磨与 DESIGN.md 沉淀 |
+| `karpathy-guidelines` | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 编码行为准则：先思考、简洁优先、精准修改、目标驱动 |
 
 ## 更新
 
