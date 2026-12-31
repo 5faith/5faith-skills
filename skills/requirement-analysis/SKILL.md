@@ -1,6 +1,6 @@
 ---
 name: requirement-analysis
-description: Turn a rough product idea into a confirmed requirements doc with scope, numbered FRs, acceptance checks and open questions. Use when the user asks for 需求分析, a PRD or a requirements draft. Do not use for UI or code design.
+description: Turn a rough product idea into a confirmed requirements doc with scope, numbered FRs, priority, acceptance checks and open questions. Use when the user asks for 需求分析, a PRD or a requirements draft. Do not use for UI or code design, project scheduling or test-case writing.
 ---
 
 # Requirement Analysis
@@ -9,22 +9,42 @@ description: Turn a rough product idea into a confirmed requirements doc with sc
 
 ## 流程
 
-1. **先对齐目标**：用一两个问题确认「谁、在什么场景、解决什么问题」，以及这次不做什么。能自行从仓库/上下文推断的不要问。
-2. **定范围**：写清「范围内 / 范围外」。范围外要写出被拒绝的相邻功能，避免后续反复。
-3. **编号需求**：每条需求一个稳定编号（如 `FR-BUDGET-01`），一行一句话，包含主谓宾与限制条件（上限、默认值、空态）。编号一旦交付不再改号，删了就留空号。
-4. **写验收**：每条需求配一个可观测的验收点（页面出现什么、库里多几行、接口返回什么）。验收不写「体验良好」这类不可判定的表述。
-5. **列开放问题**：拿不到结论的写进「开放问题」，并给默认处理方式；不要让未决项藏在正文里。
-6. **确认**：把范围、编号清单、开放问题交用户确认后再继续。
+1. **先对齐目标**：用一两个问题确认「谁（角色）、在什么场景、解决什么问题、这次不做什么、有哪些依赖与假设」。能自行从仓库/上下文推断的不要问。
+2. **定范围**：写清「范围内 / 范围外」。范围外要写出被拒绝的相邻功能及原因，避免后续反复。
+3. **编号需求**：每条需求一个稳定编号（`FR-<模块码>-01`，模块码用英文大写短码，如 `FR-BUDGET-01`），一行一句话，包含主谓宾与限制条件（上限、默认值、空态）；每条标优先级（P0/P1/P2）与类型（功能 / 权限 / 非功能 / 约束）。复杂规则拆子编号（如 `FR-BUDGET-01a`）在「规则明细」展开，不要挤在一行里。编号一旦交付不再改号，删了就留空号。
+4. **写验收**：每条需求配一个业务可观测的验收结果，并写清观测方式与数据前提（页面出现什么、库里多几行、接口返回什么）。不写「体验良好」这类不可判定的表述，也不写实现步骤。
+5. **列开放问题**：拿不到结论的写进「开放问题」，并给默认处理与影响 FR 编号；不要让未决项藏在正文里。方案性前提写进「依赖与假设」，不要混进开放问题。
+6. **记变更**：交付后的改文、删号、范围变化，追加到「变更记录」。
+7. **确认与交接**：把范围、编号清单、开放问题交用户确认；确认后编号与范围冻结，后续 `outline-design` 会用 FR 编号做「需求 → 控件」矩阵，因此不要改号或复述改文。
 
 ## 质量闸门
 
 - 每条需求都能回答「怎么验收」；答不出来说明需求还太虚。
+- 优先级能判断出本次必须上线的最小集（P0）。
 - 术语统一：同一个东西全程用同一个词（如「账户」不混用「资产卡」）。
-- 状态字段（已实现 / 未实现 / 部分实现）与代码现状一致，不一致要标注差异。
-- 涉及持久化的需求，写明数据保留与删除语义（删除是物理删还是置空）。
+- 状态字段（已实现 / 未实现 / 部分实现）与代码现状一致，不一致要在文档里标出差异。
+- 涉及持久化的需求，写明保留期与删除语义（物理删 / 置空 / 级联）。
+- 不越界：交互文案与触发时机留给 `outline-design`；字段类型、默认值等数据模型留给 `detailed-design`。
 
 ## 产物
 
-用 `assets/requirement-template.md` 起稿，写到项目的 `docs/requirements/<模块>.md`；模块多时再补一份总纲（范围、术语表），总纲同样可单独交付。
+模块文档：用 `assets/requirement-template.md` 起稿，写到项目的 `docs/requirements/<模块>.md`。
+
+模块多时补一份总纲 `docs/requirements/README.md`（同样可单独交付），至少包含：
+
+```markdown
+# 需求总纲
+
+## 模块清单
+| 模块 | 文档 | 状态 |
+
+## 全局范围
+范围内 / 范围外
+
+## 通用术语
+| 术语 | 含义 |
+
+## 全局依赖与假设
+```
 
 完成后在回复里给出：文档路径、需求条数、仍未定的开放问题清单。
