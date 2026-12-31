@@ -29,7 +29,6 @@ npx skills add 5faith/5faith-skills --list
 | `dev-guidelines` | 同上 | 开发指导：最小代价修改、复用优先、常量与枚举，覆盖 JS/TS/Python/Go/Rust/Java |
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | 现代 Web 最佳实践检索（HTML/CSS/客户端 JS） |
 | `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | 创建/改造技能，含评测与描述调优 |
-| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Web 界面规范审查（可访问性、UX） |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | 帮 Agent 发现并安装别的技能 |
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | UI/UX 设计知识库：样式、配色、字体、图表 |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 界面重设计、审查、打磨与 DESIGN.md 沉淀 |
@@ -96,7 +95,6 @@ npx skills add 5faith/5faith-skills --list
 | 场景 | 技能 | 示例提示 |
 | --- | --- | --- |
 | 查现代 Web 写法 | `modern-web-guidance` | 查一下现代 CSS 水平居中容器的最新做法 |
-| 审查 UI 可访问性与 UX | `web-design-guidelines` | review 这个页面的可访问性和 UX 问题 |
 | 找设计方向/配色/字体/图表参考 | `ui-ux-pro-max` | 给这个 SaaS 仪表盘推荐配色、字体和图表风格 |
 | 界面重设计、打磨、补 DESIGN.md | `impeccable` | 用 impeccable 优化这个落地页的层次和视觉表现 |
 | 找不到合适技能时 | `find-skills` | 帮我找一个处理 PDF 的技能并安装 |
@@ -136,8 +134,7 @@ git add -A && git commit -m "同步上游技能" && git push
     ├── outline-design/
     ├── requirement-analysis/
     ├── skill-creator/
-    ├── ui-ux-pro-max/
-    └── web-design-guidelines/
+    └── ui-ux-pro-max/
 ```
 
 ## 加一个技能
