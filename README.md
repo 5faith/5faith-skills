@@ -18,7 +18,7 @@ npx skills add 5faith/5faith-skills --skill ui-ux-pro-max --skill impeccable -y
 npx skills add 5faith/5faith-skills --list
 ```
 
-## 已收录（11 个）
+## 已收录（10 个）
 
 | 技能 | 来源 | 干什么 |
 | --- | --- | --- |
@@ -35,38 +35,49 @@ npx skills add 5faith/5faith-skills --list
 
 ## 入门教程
 
-### 基础使用
+### 1. 先装上
 
-安装技能后，直接在对话里说明任务或点名技能即可。例如：
-
-```text
-用 outline-design 帮我写「订单列表页」的概要设计
+```bash
+npx skills add 5faith/5faith-skills -g   # 装完开一个新会话
 ```
 
-#### 设计类技能一条龙
+装好后直接说要做的事，Agent 会自己挑技能；想指定就点名某个技能。
 
-按下面的顺序从想法走到代码，每一步的产物就是下一步的输入，不需要一次全用：
+### 2. 照着说就行
 
-| 步骤 | 技能 | 示例提示 | 产物 |
-| --- | --- | --- | --- |
-| 1. 理清需求 | `requirement-analysis` | 用 requirement-analysis 把「做一个积分商城」整理成需求文档 | 需求文档：范围、编号 FR、验收标准、开放问题 |
-| 2. 定页面与控件 | `outline-design` | 用 outline-design 按需求文档写商城首页概要设计 | 页面清单、控件清单、字段、状态与校验、交互流程 |
-| 3. 定工程方案 | `detailed-design` | 用 detailed-design 根据概要设计写详细设计 | 分层架构、数据模型、接口签名、页面依赖、关键时序 |
-| 4. 定视觉与界面效果 | `impeccable` | 用 impeccable 给这个项目定视觉方向并写出 DESIGN.md | 项目根目录 `DESIGN.md`：token + 颜色/字体/布局/组件规则，界面改造 |
-| 5. 对齐接口 | `api-alignment` | 用 api-alignment 对齐前后端接口并生成文档 | OpenAPI 契约 + 字段表 + 错误码表 + 变更确认点 |
+1. **把想法谈成需求**：说「用 requirement-analysis 把『做一个积分商城』整理成需求文档」，产出 `docs/requirements/积分商城.md`，含角色、FR 编号、验收、开放问题。
+2. **拆页面、字段、控件**：说「用 outline-design 按 `docs/requirements/积分商城.md` 写首页概要设计」，产出 `docs/design/积分商城.md`，含页面、路由、字段、控件、状态、校验。
+3. **出技术方案**：说「用 detailed-design 根据需求与概要写详细设计」，产出 `docs/design/tech/积分商城.md`，含数据模型、接口、权限、时序、迁移。
+4. **前后端对齐接口**：说「用 api-alignment 把积分、商品、下单这三组接口对齐成 OpenAPI」，产出 `api/openapi.json` 与字段、错误码表。
+5. **改页面效果**：说「用 impeccable 把首页重做一遍，层次更清楚，加入场动效」，产出改后的页面和项目根 `DESIGN.md`。
+6. **定配色、字体、图表**：说「用 ui-ux-pro-max 给这个后台推荐配色、字体组合和图表样式」，产出 `design-system/<项目>/MASTER.md`，只作取值参考。
+7. **查某个东西现在怎么写**：说「查一下弹窗点外部关闭、长列表滚动的现代写法」，直接给方案，不生成文件。
+8. **写代码、重构、修 bug**：说「按 dev-guidelines 精简这个模块，先复用已有工具函数」，直接改代码，不生成文档。
+9. **补一个现有技能没有的能力**：说「帮我找一个处理 Excel 的技能并装上」。
+10. **把一套流程固化成技能**：说「用 skill-creator 把刚才这套流程做成技能」。
 
-只想做其中一步也可以单独调用任意技能；已有需求文档、页面或代码时，直接把文件路径告诉 Agent。
+提示词里的「积分商城」换成你的功能名，文件名会跟着变；已有文档时把路径给它，它会沿用里面的编号和术语。
 
-#### 新项目生成 `DESIGN.md`
+### 3. 完整走一遍：做一个「积分商城」
 
-`DESIGN.md` 由 `impeccable` 负责：`init` 只写 `PRODUCT.md`，`new-work` 创建 `DESIGN.md`，`document` 从已有代码反推。新项目按下面四步走：
+1. 用 requirement-analysis 把「做一个积分商城」谈成需求文档，产出 `docs/requirements/积分商城.md`，含角色、FR 编号、验收、开放问题。
+2. 用 outline-design 按这份需求写概要设计，产出 `docs/design/积分商城.md`，含页面、路由、字段、控件、状态、校验。
+3. 用 detailed-design 根据上面两份出技术方案，产出 `docs/design/tech/积分商城.md`，含数据模型、接口、权限、时序、迁移。
+4. 用 api-alignment 把方案里的接口对齐成 OpenAPI，产出 `api/openapi.json` 与字段、错误码对照表。
+5. 用 impeccable 按既定方向实现页面并写出 `DESIGN.md`，产出页面代码和项目根 `DESIGN.md`。
 
-| 步骤 | 做什么 | 产物 |
-| --- | --- | --- |
-| 1 | `init` 记产品事实：谁用、要办成什么、这次不做什么 | `PRODUCT.md` |
-| 2 | 需要先挑风格时，用 `ui-ux-pro-max --design-system` 出几套方向与配色字体 | `MASTER.md` + `preview.html`（仅作取值参考） |
-| 3 | `new-work` 建视觉世界并实现第一个页面 | 项目根 `DESIGN.md` + `.impeccable/` 配置 |
-| 4 | `document` 校准，让文档与代码保持一致 | 更新后的 `DESIGN.md` |
+每一步都引用前一步的文件路径，中途停下也能接着做；只做其中一步同样可以。
+
+### 4. 新项目生成 `DESIGN.md`
+
+`DESIGN.md` 由 `impeccable` 负责：`init` 只写 `PRODUCT.md`，`new-work` 创建 `DESIGN.md`，`document` 从已有代码反推。新项目按四步走：
+
+1. 跑 `init`，记下产品事实：谁用、要办成什么、这次不做什么，产出 `PRODUCT.md`。
+2. 需要先挑风格时，用 `ui-ux-pro-max --design-system` 出几套方向与配色字体，产出 `MASTER.md` 与 `preview.html`，只作取值参考。
+3. 跑 `new-work`，建视觉世界并实现第一个页面，产出项目根 `DESIGN.md` 与 `.impeccable/` 配置。
+4. 跑 `document` 校准，让文档与代码保持一致，更新 `DESIGN.md`。
+
+可直接粘贴的四句话：
 
 ```text
 用 impeccable init 建立 PRODUCT.md：项目是「<产品>」，用户是「<角色>」，这次要办成「<结果>」，不做的是「<边界>」。
@@ -79,27 +90,27 @@ npx skills add 5faith/5faith-skills --list
 用 impeccable document 把当前实现与 DESIGN.md 对齐，列出不一致处并修正。
 ```
 
-按手上有的材料选起点：
+按手上的材料选起点：
 
-| 手上有什么 | 从哪开始 |
-| --- | --- |
-| 从零开始，还没有页面 | 步骤 1 → 3，`new-work` 会一并写出 `DESIGN.md` |
-| 已经写了几个页面，只缺文档 | 直接 `document`，从现有代码反推 token 与组件规则 |
-| 只想先拿一份规范文件 | 让 `impeccable document` 按给定取值生成，暂不动页面 |
-| 需要访谈定规范、状态矩阵、对比度校验脚本、`IMPLEMENTATION.md` | 单独安装 `ui-design-guide`（见下方「注意」） |
+1. 从零开始、还没有页面：走第 1 到第 3 步，`new-work` 会一并写出 `DESIGN.md`。
+2. 已经写了几个页面、只缺文档：直接跑 `document`，从现有代码反推 token 与组件规则。
+3. 只想先拿一份规范文件：让 `impeccable document` 按给定取值生成，暂不动页面。
+4. 需要访谈定规范、状态矩阵、对比度校验脚本、`IMPLEMENTATION.md`：单独安装 `ui-design-guide`（见下方「注意」）。
 
 两个提交提醒：`new-work` 会额外生成 `.impeccable/` 目录（`config.json`、`surfaces/`、`design.json`），随项目一起提交；若用过 `ui-ux-pro-max`，`MASTER.md` 只当取值参考，项目里的设计系统真源统一放 `DESIGN.md`。
 
-#### 其他技能
+### 5. 不知道用哪个技能？
 
-| 场景 | 技能 | 示例提示 |
-| --- | --- | --- |
-| 查现代 Web 写法 | `modern-web-guidance` | 查一下现代 CSS 水平居中容器的最新做法 |
-| 找设计方向/配色/字体/图表参考 | `ui-ux-pro-max` | 给这个 SaaS 仪表盘推荐配色、字体和图表风格 |
-| 界面重设计、打磨、补 DESIGN.md | `impeccable` | 用 impeccable 优化这个落地页的层次和视觉表现 |
-| 找不到合适技能时 | `find-skills` | 帮我找一个处理 PDF 的技能并安装 |
-| 制作或优化技能 | `skill-creator` | 用 skill-creator 把这段流程做成一个新技能 |
-| 写代码/重构/修 bug | `dev-guidelines` | 按开发指导精简这个模块，先复用现有工具函数 |
+1. 想法还很模糊，说不清要做成什么样：用 `requirement-analysis`。
+2. 需求有了，不知道分几个页面、有哪些控件：用 `outline-design`。
+3. 页面清楚了，不知道怎么实现、接口怎么定：用 `detailed-design`。
+4. 接口字段前后端对不上：用 `api-alignment`。
+5. 页面做出来了但不好看：用 `impeccable`。
+6. 定不下配色、字体、图表风格：用 `ui-ux-pro-max`。
+7. 不确定现代浏览器里该怎么写：用 `modern-web-guidance`。
+8. 代码越写越乱，想把改动压小：用 `dev-guidelines`。
+9. 缺一个能力，现有技能都不覆盖：用 `find-skills`。
+10. 想把某套流程固化下来：用 `skill-creator`。
 
 ## 更新
 
