@@ -37,7 +37,7 @@ description: Apply pragmatic coding rules for minimal changes, reuse, and no mag
 - 已知有局限的捷径留一行注释：`shortcut: <限制>, <何时升级>`。
 - 注释只解释代码看不出的「为什么」，一行写完。
 
-## 禁止魔法值
+## 常量与枚举
 
 - 有业务含义的数字、字符串、状态、错误码提取为常量或枚举，命名表达意图；同一含义只定义一处。
 - 例外：测试或一次性脚本中一眼能懂的无语义字面量。

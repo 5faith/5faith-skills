@@ -1,0 +1,162 @@
+# OpenAPI 契约校验规则集（Spectral）
+# 用法：复制到项目根目录为 .spectral.yaml，执行
+#   npx @stoplight/spectral-cli lint -r .spectral.yaml api/openapi.json
+# spectral:oas 覆盖 OpenAPI 3.1 规范与结构问题；本文件只补项目约定。
+
+extends: [[spectral:oas, recommended]]
+
+rules:
+  info-contact: off
+  operation-tag-defined: error
+
+  operation-responses:
+    description: 每个操作定义 responses
+    message: '{{path}} 定义 responses'
+    severity: error
+    given: $.paths[*][get,post,put,patch,delete]
+    then:
+      field: responses
+      function: truthy
+
+  int64-as-string:
+    description: int64 用 type string + format int64，前端精度完整
+    message: '{{path}} 的 int64 用 type: string 表达'
+    severity: error
+    given: $..[?(@ && @.format === 'int64')]
+    then:
+      field: type
+      function: pattern
+      functionOptions:
+        match: '^string$'
+
+  decimal-as-string:
+    description: 金额与小数用 type string 表达
+    message: '{{path}} 的 decimal 用 type: string 表达'
+    severity: error
+    given: $..[?(@ && @.format === 'decimal')]
+    then:
+      field: type
+      function: pattern
+      functionOptions:
+        match: '^string$'
+
+  date-time-as-string:
+    description: 日期时间用 type string + format date-time
+    message: '{{path}} 的 date-time 用 type: string 表达'
+    severity: error
+    given: $..[?(@ && @.format === 'date-time')]
+    then:
+      field: type
+      function: pattern
+      functionOptions:
+        match: '^string$'
+
+  no-nullable:
+    description: 可空用 type 数组（如 ["string", "null"]），OpenAPI 3.1 不写 nullable
+    message: '{{path}} 用 type 数组表达可空'
+    severity: error
+    given: $..[?(@ && @.nullable !== undefined)]
+    then:
+      field: nullable
+      function: undefined
+
+  id-as-string:
+    description: 业务 ID 用 type string
+    message: '{{path}} 的 id 用 type: string 表达'
+    severity: error
+    given: $..properties[?(@property === 'id')]
+    then:
+      field: type
+      function: pattern
+      functionOptions:
+        match: '^string$'
+
+  ref-id-as-string:
+    description: '*Id 与 *_id 字段用 type string'
+    message: '{{path}} 的 ID 字段用 type: string 表达'
+    severity: error
+    given: $..properties[?(@property.match(/^([a-z0-9]+_)*id$|^[a-z0-9]+Id$/))]
+    then:
+      field: type
+      function: pattern
+      functionOptions:
+        match: '^string$'
+
+  enum-unique:
+    description: 枚举至少一个值且值唯一
+    message: '{{path}} 的 enum 至少一个值且值唯一'
+    severity: error
+    given: $..[?(@ && @.enum)]
+    then:
+      field: enum
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          minItems: 1
+          uniqueItems: true
+
+  component-error-ref:
+    description: components.responses 的错误响应引用 Problem schema
+    message: '{{path}} 复用错误响应时引用 Problem schema'
+    severity: error
+    resolved: false
+    given: $.components.responses[*].content['application/problem+json'].schema
+    then:
+      field: $ref
+      function: pattern
+      functionOptions:
+        match: '/Problem$'
+
+  error-response-ref:
+    description: 路径内联的 4xx / 5xx 响应引用 Problem schema
+    message: '{{path}} 的错误响应引用 Problem schema'
+    severity: error
+    resolved: false
+    given: $.paths[*][get,post,put,patch,delete].responses[?(@property.match(/^[45]/) && !@.$ref)].content['application/problem+json'].schema
+    then:
+      field: $ref
+      function: pattern
+      functionOptions:
+        match: '/Problem$'
+
+  error-response-ref-required:
+    description: 路径内联的 4xx / 5xx 响应定义 schema
+    message: '{{path}} 的错误响应定义 application/json schema'
+    severity: error
+    resolved: false
+    given: $.paths[*][get,post,put,patch,delete].responses[?(@property.match(/^[45]/) && !@.$ref)].content['application/problem+json'].schema
+    then:
+      field: $ref
+      function: truthy
+
+  error-content-type:
+    description: 路径内联的 4xx / 5xx 用 application/problem+json
+    message: '{{path}} 的错误响应用 application/problem+json'
+    severity: error
+    resolved: false
+    given: $.paths[*][get,post,put,patch,delete].responses[?(@property.match(/^[45]/) && !@.$ref)]
+    then:
+      field: content['application/problem+json']
+      function: truthy
+
+  component-error-content-type:
+    description: components.responses 的错误响应用 application/problem+json
+    message: '{{path}} 复用的错误响应用 application/problem+json'
+    severity: error
+    resolved: false
+    given: $.components.responses[*]
+    then:
+      field: content['application/problem+json']
+      function: truthy
+
+  paths-versioned:
+    description: 路径以 /v<主版本>/ 开头
+    message: '{{path}} 以 /v1/ 这类版本前缀开头'
+    severity: error
+    given: $.paths
+    then:
+      field: '@key'
+      function: pattern
+      functionOptions:
+        match: '^/v[0-9]+/'
